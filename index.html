@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electromagnetic Induction Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f8fafc;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .interactive-element:hover {
+            transform: translateY(-2px);
+        }
+
+        .magnet-s { fill: #ef4444; }
+        .magnet-n { fill: #3b82f6; }
+
+        @keyframes oscillate {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(20px); }
+        }
+
+        .oscillate {
+            animation: oscillate 2s infinite ease-in-out;
+        }
+
+        .tube-drop {
+            transition: top 2s cubic-bezier(0.47, 0, 0.745, 0.715);
+        }
+
+        .slow-drop {
+            transition: top 5s linear;
+        }
+
+        .quiz-option {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:hover {
+            background-color: #f1f5f9;
+        }
+
+        .hidden-answer {
+            display: none;
+        }
+
+        /* Simulation Specifics */
+        .rotating-coil {
+            transform-origin: center;
+        }
+
+        .progress-check-container {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
+            border-radius: 0 12px 12px 0;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex space-x-6 text-sm font-medium w-full justify-center md:justify-start">
+                <a href="#objectives" class="hover:text-blue-600">Objectives</a>
+                <a href="#generator" class="hover:text-blue-600">Generator Effect</a>
+                <a href="#experiment" class="hover:text-blue-600">Tube Experiment</a>
+                <a href="#acdc" class="hover:text-blue-600">AC/DC Simulation</a>
+                <a href="#data" class="hover:text-blue-600">Investigation</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="objectives" class="gradient-bg text-white py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-6">Electromagnetic Induction</h1>
+            <p class="text-lg text-slate-300 mb-8">Understanding the Generator Effect and how we power the world.</p>
+            
+            <div class="grid md:grid-cols-2 gap-6 text-left">
+                <div class="bg-white/10 p-6 rounded-xl border border-white/20">
+                    <h3 class="font-bold text-blue-400 mb-2">Learning Objectives</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>• Describe how potential difference is induced in a wire when it moves in a magnetic field.</li>
+                        <li>• Describe the factors that affect the size and direction of the induced current or potential difference.</li>
+                    </ul>
+                </div>
+                <div class="bg-white/10 p-6 rounded-xl border border-white/20">
+                    <h3 class="font-bold text-emerald-400 mb-2">Keywords</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-emerald-500/20 px-3 py-1 rounded-full text-xs">Generator Effect</span>
+                        <span class="bg-emerald-500/20 px-3 py-1 rounded-full text-xs">Induced PD</span>
+                        <span class="bg-emerald-500/20 px-3 py-1 rounded-full text-xs">Induced Current</span>
+                        <span class="bg-emerald-500/20 px-3 py-1 rounded-full text-xs">Alternator</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-12 space-y-24">
+
+        <!-- Section 1: The Generator Effect -->
+        <section id="generator" class="grid md:grid-cols-2 gap-12 items-start">
+            <div>
+                <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                    <span class="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">1</span>
+                    The Generator Effect
+                </h2>
+                <div class="space-y-4 text-slate-600 leading-relaxed">
+                    <p>When a wire moves through a magnetic field, or a magnet moves inside a coil, the <strong>magnetic field lines are "cut"</strong>.</p>
+                    <p class="bg-blue-50 p-4 border-l-4 border-blue-500 italic">
+                        "This changing magnetic field induces an alternating potential difference (p.d.) which creates an a.c current if the wire is connected to an external circuit."
+                    </p>
+                    <div class="pt-4">
+                        <h4 class="font-bold text-slate-800 mb-3">To Increase Induced Current:</h4>
+                        <ul class="grid grid-cols-1 gap-3">
+                            <li class="flex items-center gap-3 bg-white p-3 rounded-lg border border-slate-100 shadow-sm">
+                                <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">1</div>
+                                Increase the <strong>strength of the magnet</strong>
+                            </li>
+                            <li class="flex items-center gap-3 bg-white p-3 rounded-lg border border-slate-100 shadow-sm">
+                                <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">2</div>
+                                Increase the <strong>number of turns</strong> in the coil
+                            </li>
+                            <li class="flex items-center gap-3 bg-white p-3 rounded-lg border border-slate-100 shadow-sm">
+                                <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">3</div>
+                                Increase the <strong>speed of movement or rotation</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Progress Check 1 -->
+                <div class="progress-check-container shadow-sm">
+                    <h4 class="font-bold text-blue-800 mb-2 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Progress Check: Basics
+                    </h4>
+                    <p class="text-sm text-slate-700 mb-3">Explain the generator effect and describe three ways to increase the induced current.</p>
+                    <textarea id="pc1-input" class="w-full p-3 text-sm rounded-lg border border-blue-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent" rows="3" placeholder="Type your explanation here..."></textarea>
+                    <button onclick="markProgress('pc1')" class="mt-3 px-4 py-2 bg-blue-600 text-white text-sm font-bold rounded-lg hover:bg-blue-700 transition">Check Answer</button>
+                    <div id="pc1-feedback" class="mt-4 text-sm hidden"></div>
+                </div>
+            </div>
+
+            <!-- SVG Diagram -->
+            <div class="card p-8 flex flex-col items-center justify-center">
+                <svg viewBox="0 0 400 300" class="w-full h-auto">
+                    <!-- Magnet -->
+                    <g class="oscillate">
+                        <rect x="50" y="120" width="60" height="40" class="magnet-s" rx="2" />
+                        <rect x="110" y="120" width="60" height="40" class="magnet-n" rx="2" />
+                        <text x="75" y="145" fill="white" font-weight="bold" text-anchor="middle">S</text>
+                        <text x="135" y="145" fill="white" font-weight="bold" text-anchor="middle">N</text>
+                    </g>
+                    <!-- Coil -->
+                    <path d="M 250,100 Q 270,100 270,120 Q 270,140 250,140 Q 230,140 230,120 Q 230,100 250,100" fill="none" stroke="#64748b" stroke-width="3" />
+                    <path d="M 270,100 Q 290,100 290,120 Q 290,140 270,140 Q 250,140 250,120 Q 250,100 270,100" fill="none" stroke="#64748b" stroke-width="3" />
+                    <path d="M 290,100 Q 310,100 310,120 Q 310,140 290,140 Q 270,140 270,120 Q 270,100 290,100" fill="none" stroke="#64748b" stroke-width="3" />
+                    <!-- Ammeter -->
+                    <circle cx="280" cy="220" r="30" fill="#f1f5f9" stroke="#94a3b8" />
+                    <text x="280" y="225" text-anchor="middle" font-weight="bold" font-size="20">A</text>
+                    <line x1="280" y1="220" x2="295" y2="200" stroke="#ef4444" stroke-width="2">
+                        <animateTransform attributeName="transform" type="rotate" from="-20 280 220" to="20 280 220" dur="2s" repeatCount="indefinite" />
+                    </line>
+                </svg>
+                <p class="text-sm text-slate-500 mt-4 italic">As the magnet oscillates, the ammeter detects an alternating current.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Direction of Induced Current -->
+        <section class="bg-slate-100 rounded-2xl p-8 md:p-12">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-4 text-center">Direction of Induced Current</h2>
+                <p class="text-center text-slate-600 mb-8">The induced magnetic field always <strong>opposes</strong> the magnetic field of the magnet that created it.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-blue-200">
+                        <h4 class="font-bold text-blue-600 mb-2">Approaching Magnet</h4>
+                        <p class="text-sm mb-4">Pushing a South pole in induces a <strong>South pole</strong> at the near end to repel it. Current flows clockwise.</p>
+                        <div class="flex items-center justify-center space-x-4">
+                            <div class="flex">
+                                <div class="bg-red-500 <div class="bg-red-500 w-10 h-16 flex items-center justify-center text-white font-bold">S</div>
+                                <div class="bg-blue-500 w-10 h-16 flex items-center justify-center text-white font-bold">N</div>
+                            </div>
+                            <span class="text-2xl">→</span>
+                            <div class="border-4 border-slate-300 w-16 h-16 rounded-full flex items-center justify-center font-bold text-red-500 bg-red-50">S</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-200">
+                        <h4 class="font-bold text-emerald-600 mb-2">Withdrawing Magnet</h4>
+                        <p class="text-sm mb-4">Pulling a South pole away induces a <strong>North pole</strong> to attract it back. Current flows anti-clockwise.</p>
+                        <div class="flex items-center justify-center space-x-4">
+                            <div class="flex">
+                                <div class="bg-red-500 w-10 h-16 flex items-center justify-center text-white font-bold">S</div>
+                                <div class="bg-blue-500 w-10 h-16 flex items-center justify-center text-white font-bold">N</div>
+                            </div>
+                            <span class="text-2xl">←</span>
+                            <div class="border-4 border-slate-300 w-16 h-16 rounded-full flex items-center justify-center font-bold text-blue-500 bg-blue-50">N</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Check 2 -->
+                <div class="progress-check-container bg-white border-blue-500 mt-8">
+                    <h4 class="font-bold text-blue-800 mb-2 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        Progress Check: Interaction
+                    </h4>
+                    <p class="text-sm text-slate-700 mb-3">Describe the interaction between the induced magnetic field in a coil and the magnet that created it.</p>
+                    <textarea id="pc2-input" class="w-full p-3 text-sm rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500" rows="3" placeholder="Describe the opposing forces..."></textarea>
+                    <button onclick="markProgress('pc2')" class="mt-3 px-4 py-2 bg-blue-600 text-white text-sm font-bold rounded-lg hover:bg-blue-700 transition">Check Answer</button>
+                    <div id="pc2-feedback" class="mt-4 text-sm hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Copper Tube Experiment -->
+        <section id="experiment" class="space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-3xl font-bold mb-4">The Copper Tube Experiment</h2>
+                <p class="text-slate-600">Watch what happens when we drop a steel ball vs. a magnetic ball through a non-magnetic copper tube.</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-12 justify-center items-start">
+                <div class="flex flex-col items-center">
+                    <span class="mb-4 font-bold text-slate-500">Steel Ball</span>
+                    <div class="relative w-24 h-96 bg-slate-200 border-x-4 border-slate-400 overflow-hidden">
+                        <div id="steel-ball" class="absolute w-8 h-8 bg-slate-500 rounded-full left-1/2 -translate-x-1/2 -top-10 shadow-md"></div>
+                    </div>
+                    <button onclick="dropBall('steel')" class="mt-6 px-6 py-2 bg-slate-600 text-white rounded-full hover:bg-slate-700 transition">Drop Steel</button>
+                </div>
+
+                <div class="flex flex-col items-center">
+                    <span class="mb-4 font-bold text-blue-600">Magnetic Ball</span>
+                    <div class="relative w-24 h-96 bg-amber-100 border-x-4 border-amber-600 overflow-hidden">
+                        <div id="magnetic-ball" class="absolute w-8 h-8 rounded-full left-1/2 -translate-x-1/2 -top-10 shadow-md flex overflow-hidden">
+                            <div class="w-1/2 bg-red-500"></div>
+                            <div class="w-1/2 bg-blue-500"></div>
+                        </div>
+                    </div>
+                    <button onclick="dropBall('magnet')" class="mt-6 px-6 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition">Drop Magnet</button>
+                </div>
+
+                <div class="space-y-6 md:w-1/3">
+                    <div class="card p-6 bg-blue-50 border border-blue-100">
+                        <h4 class="font-bold mb-2 text-blue-800 uppercase text-xs tracking-wider">The Physics</h4>
+                        <ul class="text-sm space-y-3">
+                            <li><strong>Steel Ball:</strong> Only gravity acts on it. It falls quickly.</li>
+                            <li><strong>Magnetic Ball:</strong> Induces a <strong>changing magnetic field</strong> in the copper.</li>
+                            <li>This induces a current that creates an opposing field, slowing the magnet.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Progress Check 3 -->
+                    <div class="progress-check-container border-amber-600 bg-amber-50">
+                        <h4 class="font-bold text-amber-800 mb-2 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Progress Check: Tube
+                        </h4>
+                        <p class="text-sm text-slate-700 mb-3">Explain why a magnetic ball dropped in a copper tube is slowed down but a steel ball moves through quickly.</p>
+                        <textarea id="pc3-input" class="w-full p-3 text-sm rounded-lg border border-amber-200 focus:ring-2 focus:ring-amber-500" rows="3" placeholder="Type your explanation..."></textarea>
+                        <button onclick="markProgress('pc3')" class="mt-3 px-4 py-2 bg-amber-700 text-white text-sm font-bold rounded-lg hover:bg-amber-800 transition">Check Answer</button>
+                        <div id="pc3-feedback" class="mt-4 text-sm hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: AC Generators vs Dynamos -->
+        <section id="acdc" class="space-y-12">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-4">Alternators vs Dynamos</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Generation occurs when a coil is turned by an <strong>external force</strong> (turbine via wind, water, waves). This induces a p.d.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div class="card p-8 bg-slate-50 relative overflow-hidden flex flex-col items-center">
+                    <div class="mb-6 flex gap-4 bg-white p-2 rounded-lg shadow-inner">
+                        <button id="btn-alternator" onclick="setMode('alternator')" class="px-4 py-2 rounded-md font-bold text-sm transition-all bg-blue-600 text-white">Alternator (Slip Rings)</button>
+                        <button id="btn-dynamo" onclick="setMode('dynamo')" class="px-4 py-2 rounded-md font-bold text-sm transition-all text-slate-500 hover:bg-slate-100">Dynamo (Split-ring)</button>
+                    </div>
+
+                    <div class="relative w-full h-64 flex items-center justify-center">
+                        <div class="absolute left-4 w-12 h-32 bg-blue-600 rounded-r-lg flex items-center justify-center text-white font-bold text-2xl">N</div>
+                        <div class="absolute right-4 w-12 h-32 bg-red-600 rounded-l-lg flex items-center justify-center text-white font-bold text-2xl">S</div>
+                        <svg id="gen-svg" viewBox="0 0 200 200" class="w-48 h-48">
+                            <g id="rotating-elements" transform="rotate(0, 100, 100)">
+                                <line x1="20" y1="100" x2="180" y2="100" stroke="#94a3b8" stroke-width="4" stroke-dasharray="2" />
+                                <rect x="60" y="70" width="80" height="60" fill="none" stroke="#ea580c" stroke-width="3" rx="4" />
+                                <path d="M 60 100 L 40 100" stroke="#ea580c" stroke-width="3" />
+                                <path d="M 140 100 L 160 100" stroke="#ea580c" stroke-width="3" />
+                                <g id="rings-visual">
+                                    <circle cx="160" cy="100" r="12" fill="none" stroke="#64748b" stroke-width="2" />
+                                    <circle cx="175" cy="100" r="12" fill="none" stroke="#64748b" stroke-width="2" />
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="w-full space-y-4">
+                        <div class="flex justify-between items-center">
+                            <label class="text-sm font-bold text-slate-700">Rotation Speed</label>
+                            <input type="range" id="sim-speed" min="0" max="100" value="30" class="w-2/3 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-8 bg-white flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold mb-4">Live Voltage Trace</h4>
+                        <div class="h-48 bg-slate-50 border border-slate-200 rounded-lg overflow-hidden mb-6">
+                            <svg id="scope-svg" viewBox="0 0 400 200" class="w-full h-full">
+                                <line x1="0" y1="100" x2="400" y2="100" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4" />
+                                <path id="scope-trace" d="" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="progress-check-container border-emerald-600 bg-emerald-50">
+                        <h4 class="font-bold text-emerald-800 mb-2 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                            Progress Check: Effects
+                        </h4>
+                        <p class="text-sm text-slate-700 mb-3">Compare the motor and generator effects.</p>
+                        <textarea id="pc4-input" class="w-full p-3 text-sm rounded-lg border border-emerald-200 focus:ring-2 focus:ring-emerald-500" rows="3" placeholder="How do they differ in energy transfer?"></textarea>
+                        <button onclick="markProgress('pc4')" class="mt-3 px-4 py-2 bg-emerald-700 text-white text-sm font-bold rounded-lg hover:bg-emerald-800 transition">Check Answer</button>
+                        <div id="pc4-feedback" class="mt-4 text-sm hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Data Investigation -->
+        <section id="data" class="space-y-8">
+            <h2 class="text-3xl font-bold text-center">Data Investigation</h2>
+            <p class="text-center text-slate-600">Investigating how the number of turns in a coil affects induced voltage.</p>
+            
+            <div class="grid lg:grid-cols-2 gap-8 items-start">
+                <div class="overflow-x-auto card">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 border-b">
+                            <tr>
+                                <th class="p-4">Turns</th>
+                                <th class="p-4">V1</th>
+                                <th class="p-4">V2</th>
+                                <th class="p-4">V3</th>
+                                <th class="p-4 text-blue-600 font-bold">Mean (V)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="data-table"></tbody>
+                    </table>
+                    <div class="p-4 bg-yellow-50 text-xs text-yellow-800 italic">
+                        * Refer to this table to answer the progress check.
+                    </div>
+                </div>
+
+                <div class="card p-8">
+                    <h4 class="font-bold mb-4 text-center">Voltage vs. Turns</h4>
+                    <div class="relative h-64 w-full border-l-2 border-b-2 border-slate-300">
+                        <svg id="chart-svg" viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full">
+                            <path id="chart-path" d="" fill="none" stroke="#3b82f6" stroke-width="2" vector-effect="non-scaling-stroke" />
+                            <g id="chart-points"></g>
+                        </svg>
+                        <div class="absolute -bottom-6 left-0 text-[10px]">0</div>
+                        <div class="absolute -bottom-6 right-0 text-[10px]">80 Turns</div>
+                    </div>
+
+                    <div class="progress-check-container border-blue-600 bg-slate-50 mt-10">
+                        <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            Progress Check: Analysis
+                        </h4>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-xs font-bold text-slate-500 mb-1">1. Identify variables:</p>
+                                <input id="pc6-iv" class="w-full p-2 text-sm rounded border focus:ring-1 focus:ring-blue-500" placeholder="Independent/Dependent variables?">
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-500 mb-1">2. Identify controls:</p>
+                                <input id="pc6-cv" class="w-full p-2 text-sm rounded border focus:ring-1 focus:ring-blue-500" placeholder="Control variables?">
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-500 mb-1">3. Find anomaly & Explain pattern:</p>
+                                <textarea id="pc6-pattern" class="w-full p-2 text-sm rounded border focus:ring-1 focus:ring-blue-500" rows="3" placeholder="Which result is anomalous? What is the pattern?"></textarea>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-500 mb-1">4. Prediction:</p>
+                                <input id="pc6-pred" class="w-full p-2 text-sm rounded border focus:ring-1 focus:ring-blue-500" placeholder="Voltage at 55 turns?">
+                            </div>
+                        </div>
+                        <button onclick="markInvestigation()" class="mt-4 px-4 py-2 bg-blue-600 text-white text-sm font-bold rounded-lg hover:bg-blue-700 transition">Check Analysis</button>
+                        <div id="pc6-feedback" class="mt-4 text-sm hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: How Microphones Work -->
+        <section id="microphone" class="card overflow-hidden">
+            <div class="md:flex">
+                <div class="md:w-1/2 bg-slate-900 text-white p-12 flex flex-col justify-center">
+                    <h2 class="text-3xl font-bold mb-6">How Microphones Work</h2>
+                    <div class="space-y-4 text-slate-300 text-sm leading-relaxed mb-8">
+                        <p class="italic text-blue-400 font-bold">"A microphone works in a reverse order as a speaker."</p>
+                        <ul class="list-disc list-outside ml-4 space-y-2">
+                            <li>The pressure sound waves hit the <strong>diaphragm</strong> causing it to vibrate.</li>
+                            <li>The areas of high pressure (<strong>compression</strong>) causes the magnet attached to the diaphragm to push in.</li>
+                            <li>The areas of low pressure (<strong>rarefaction</strong>) cause the magnet to pull out.</li>
+                            <li>This creates a <strong>changing magnetic field</strong> around the coil of wire which induces an alternating potential difference (p.d.).</li>
+                            <li>The alternating p.d. creates an alternating current in the coil which is sent to a speaker.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="progress-check-container bg-slate-800 border-blue-400 mt-4 text-slate-200">
+                        <h4 class="font-bold text-blue-300 mb-2 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                            Progress Check: Microphones
+                        </h4>
+                        <p class="text-xs mb-3 text-slate-300">Describe how a microphone works and compare it to a speaker.</p>
+                        <textarea id="pc5-input" class="w-full p-3 text-sm rounded-lg bg-slate-700 border border-slate-600 focus:ring-2 focus:ring-blue-400 text-white" rows="4" placeholder="Mention diaphragm, compression, induction..."></textarea>
+                        <button onclick="markProgress('pc5')" class="mt-3 px-4 py-2 bg-blue-500 text-white text-sm font-bold rounded-lg hover:bg-blue-600 transition">Check Answer</button>
+                        <div id="pc5-feedback" class="mt-4 text-sm hidden"></div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 p-12 bg-white flex items-center justify-center">
+                    <svg viewBox="0 0 300 300" class="w-full max-w-xs">
+                        <g stroke="#cbd5e1" stroke-width="2" fill="none">
+                            <path d="M 20,100 Q 40,150 20,200">
+                                <animate attributeName="d" values="M 20,100 Q 40,150 20,200; M 40,100 Q 60,150 40,200; M 20,100 Q 40,150 20,200" dur="1s" repeatCount="indefinite" />
+                            </path>
+                        </g>
+                        <g>
+                            <animateTransform attributeName="transform" type="translate" values="0,0; 10,0; 0,0" dur="0.1s" repeatCount="indefinite" />
+                            <rect x="100" y="80" width="5" height="140" fill="#475569" />
+                            <rect x="105" y="130" width="80" height="40" fill="none" stroke="#ea580c" stroke-width="4" />
+                        </g>
+                        <rect x="140" y="140" width="100" height="20" fill="#1e293b" />
+                        <rect x="240" y="140" width="20" height="20" fill="#ef4444" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 px-4 text-center border-t border-slate-800">
+        <p>© 2024 - Interactive Learning Resources</p>
+    </footer>
+
+    <script>
+        const progressData = {
+            pc1: {
+                keywords: ['moving', 'field', 'coil', 'magnet', 'cut', 'pd', 'induced', 'strength', 'turns', 'speed', 'rotation'],
+                answer: "The generator effect is when a wire moves in a magnetic field or a magnet moves in a coil, creating a changing magnetic field that induces a potential difference. To increase current: 1) Increase magnet strength, 2) Increase coil turns, 3) Increase speed of rotation."
+            },
+            pc2: {
+                keywords: ['opposes', 'opposite', 'south', 'north', 'interaction'],
+                answer: "The induced magnetic field always opposes the magnetic field that created it. For example, if a South pole approaches, a South pole is induced at the near end to repel it. If pulled away, a North pole is induced to attract it."
+            },
+            pc3: {
+                keywords: ['gravity', 'changing', 'field', 'induces', 'current', 'opposes', 'slowing', 'braking'],
+                answer: "The steel ball falls quickly as only gravity acts on it. The magnetic ball induces a changing magnetic field in the copper tube, which in turn induces a current that creates a magnetic field opposing the magnet, slowing it down."
+            },
+            pc4: {
+                keywords: ['electrical', 'kinetic', 'energy', 'transfer', 'current', 'motion'],
+                answer: "Motor Effect: Electrical energy is converted into kinetic energy (current causes motion). Generator Effect: Kinetic energy is converted into electrical energy (motion induces current)."
+            },
+            pc5: {
+                keywords: ['sound waves', 'vibrate', 'diaphragm', 'compression', 'rarefaction', 'coil', 'induces', 'speaker', 'reverse'],
+                answer: "Microphones work in reverse to speakers. Sound waves hit the diaphragm, causing it to vibrate. Areas of compression (high pressure) push the coil/magnet in, and areas of rarefaction (low pressure) pull it out, inducing an alternating current."
+            }
+        };
+
+        function markProgress(id) {
+            const input = document.getElementById(`${id}-input`).value.toLowerCase();
+            const feedback = document.getElementById(`${id}-feedback`);
+            const data = progressData[id];
+            
+            let found = data.keywords.filter(k => input.includes(k));
+            let score = (found.length / data.keywords.length) * 100;
+
+            feedback.classList.remove('hidden');
+            let feedbackHTML = `
+                <div class="p-4 rounded-lg ${score > 50 ? 'bg-green-100 text-green-800' : 'bg-slate-200 text-slate-700'}">
+                    <p class="font-bold mb-2">Feedback:</p>
+                    <p class="mb-4">${score > 70 ? 'Excellent! You covered the key concepts.' : score > 30 ? 'Good start, but try to include more technical keywords like ' + data.keywords.filter(k => !input.includes(k)).slice(0, 3).join(', ') + '.' : 'Keep studying the notes above and try to use more technical terms.'}</p>
+                    <p class="font-bold text-slate-900">Model Answer:</p>
+                    <p class="italic text-slate-700">${data.answer}</p>
+                </div>
+            `;
+            feedback.innerHTML = feedbackHTML;
+        }
+
+        function markInvestigation() {
+            const iv = document.getElementById('pc6-iv').value.toLowerCase();
+            const cv = document.getElementById('pc6-cv').value.toLowerCase();
+            const pattern = document.getElementById('pc6-pattern').value.toLowerCase();
+            const pred = document.getElementById('pc6-pred').value.toLowerCase();
+            const feedback = document.getElementById('pc6-feedback');
+
+            feedback.classList.remove('hidden');
+            
+            const ivPass = iv.includes('turns') && iv.includes('voltage');
+            const cvPass = cv.includes('speed') || cv.includes('magnet') || cv.includes('metal');
+            const patternPass = pattern.includes('2.04') && (pattern.includes('increase') || pattern.includes('higher'));
+            const predPass = pred.includes('2');
+
+            let feedbackHTML = `
+                <div class="p-4 rounded-lg bg-blue-100 text-blue-900 border border-blue-200">
+                    <p class="font-bold mb-2 underline">Investigation Mark Scheme:</p>
+                    <ul class="space-y-2 text-xs">
+                        <li><strong>Variables:</strong> IV = Turns of coil, DV = Voltage. <em>(${ivPass ? '✓ Correct' : '✗ Need to identify turns and voltage'})</em></li>
+                        <li><strong>Controls:</strong> Speed of rotation, strength of magnet, type of metal. <em>(${cvPass ? '✓ Correct' : '✗ Mention speed or strength'})</em></li>
+                        <li><strong>Anomaly:</strong> 2.04V (30 turns, repeat 2). <em>(${pattern.includes('2.04') ? '✓ Correct' : '✗ Found the 2.04V value'})</em></li>
+                        <li><strong>Pattern:</strong> As turns increase, voltage increases (stronger induced field).</li>
+                        <li><strong>Prediction:</strong> Approx 2V. <em>(${predPass ? '✓ Correct' : '✗ Should be approx 2V'})</em></li>
+                    </ul>
+                </div>
+            `;
+            feedback.innerHTML = feedbackHTML;
+        }
+
+        const experimentalData = [
+            { turns: 10, v: [0.20, 0.22, 0.20], mean: 0.21 },
+            { turns: 20, v: [0.63, 0.62, 0.65], mean: 0.63 },
+            { turns: 30, v: [1.00, 2.04, 1.02], mean: 1.01 },
+            { turns: 40, v: [1.40, 1.40, 1.44], mean: 1.41 },
+            { turns: 50, v: [1.82, 1.86, 1.80], mean: 1.83 },
+            { turns: 60, v: [2.20, 2.21, 2.21], mean: 2.21 },
+            { turns: 70, v: [2.63, 2.64, 2.64], mean: 2.64 },
+            { turns: 80, v: [3.00, 3.02, 3.00], mean: 3.01 }
+        ];
+
+        function initTableAndChart() {
+            const tableBody = document.getElementById('data-table');
+            const svgPath = document.getElementById('chart-path');
+            const svgPoints = document.getElementById('chart-points');
+            let pathData = "";
+
+            experimentalData.forEach((row, i) => {
+                const tr = document.createElement('tr');
+                tr.className = "border-b hover:bg-slate-50 transition";
+                tr.innerHTML = `<td class="p-4 font-bold">${row.turns}</td><td class="p-4">${row.v[0]}</td><td class="p-4 ${row.v[1] === 2.04 ? 'text-red-500 line-through font-bold' : ''}">${row.v[1]}${row.v[1] === 2.04 ? '*' : ''}</td><td class="p-4">${row.v[2]}</td><td class="p-4 font-bold text-blue-600">${row.mean}</td>`;
+                tableBody.appendChild(tr);
+
+                const x = (row.turns / 80) * 100;
+                const y = 100 - (row.mean / 3.05) * 100;
+                if (i === 0) pathData += `M ${x} ${y} `; else pathData += `L ${x} ${y} `;
+
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute("cx", x); circle.setAttribute("cy", y); circle.setAttribute("r", "1.5"); circle.setAttribute("fill", "#3b82f6");
+                svgPoints.appendChild(circle);
+            });
+            svgPath.setAttribute("d", pathData);
+        }
+
+        function dropBall(type) {
+            const ball = document.getElementById(type === 'steel' ? 'steel-ball' : 'magnetic-ball');
+            ball.style.transition = 'none';
+            ball.style.top = '-40px';
+            setTimeout(() => {
+                ball.style.transition = type === 'steel' ? 'top 0.8s cubic-bezier(0.55, 0.055, 0.675, 0.19)' : 'top 3s linear';
+                ball.style.top = '370px';
+            }, 50);
+        }
+
+        let currentMode = 'alternator';
+        let rotationAngle = 0;
+        let traceData = [];
+        const maxPoints = 100;
+
+        function setMode(mode) {
+            currentMode = mode;
+            const btnAlt = document.getElementById('btn-alternator');
+            const btnDyn = document.getElementById('btn-dynamo');
+            const ringGroup = document.getElementById('rings-visual');
+            
+            if (mode === 'alternator') {
+                btnAlt.className = "px-4 py-2 rounded-md font-bold text-sm transition-all bg-blue-600 text-white";
+                btnDyn.className = "px-4 py-2 rounded-md font-bold text-sm transition-all text-slate-500 hover:bg-slate-100";
+                ringGroup.innerHTML = `<circle cx="160" cy="100" r="12" fill="none" stroke="#64748b" stroke-width="2" /><circle cx="175" cy="100" r="12" fill="none" stroke="#64748b" stroke-width="2" />`;
+            } else {
+                btnDyn.className = "px-4 py-2 rounded-md font-bold text-sm transition-all bg-blue-600 text-white";
+                btnAlt.className = "px-4 py-2 rounded-md font-bold text-sm transition-all text-slate-500 hover:bg-slate-100";
+                ringGroup.innerHTML = `<path d="M 160 88 A 12 12 0 0 1 160 112" fill="none" stroke="#64748b" stroke-width="3" /><path d="M 164 112 A 12 12 0 0 1 164 88" fill="none" stroke="#64748b" stroke-width="3" />`;
+            }
+            traceData = [];
+        }
+
+        function updateSimulation() {
+            const speedSlider = document.getElementById('sim-speed');
+            const speed = parseInt(speedSlider.value);
+            if (speed > 0) {
+                rotationAngle = (rotationAngle + (speed / 10)) % 360;
+                document.getElementById('rotating-elements').setAttribute('transform', `rotate(${rotationAngle}, 100, 100)`);
+            }
+            const rad = (rotationAngle * Math.PI) / 180;
+            let voltage = Math.sin(rad) * 70;
+            if (currentMode === 'dynamo') voltage = Math.abs(voltage);
+            traceData.push(voltage);
+            if (traceData.length > maxPoints) traceData.shift();
+            let path = "";
+            for (let i = 0; i < traceData.length; i++) {
+                const x = (i / maxPoints) * 400; const y = 100 - traceData[i];
+                if (i === 0) path += `M ${x} ${y}`; else path += ` L ${x} ${y}`;
+            }
+            document.getElementById('scope-trace').setAttribute('d', path);
+            requestAnimationFrame(updateSimulation);
+        }
+
+        window.onload = () => { initTableAndChart(); requestAnimationFrame(updateSimulation); }
+    </script>
+</body>
+</html>
